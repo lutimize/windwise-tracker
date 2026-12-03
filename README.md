@@ -86,8 +86,8 @@ plain-language requirements into tests. The checks caught four of its own mistak
 
 ## Run it
 
-MATLAB Online (free basic tier is enough) or MATLAB R2023b or newer with Simulink and Control
-System Toolbox:
+[Open in MATLAB Online](https://matlab.mathworks.com/open/github/v1?repo=lutimize/windwise-tracker&file=run_all.m)
+(the free basic tier is enough), or MATLAB R2023b or newer with Simulink and Control System Toolbox:
 
 ```matlab
 run_all          % about 5 minutes: controllers, annual study, Simulink day, tests
