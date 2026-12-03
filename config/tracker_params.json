@@ -1,0 +1,69 @@
+{
+  "site": {
+    "name": "Busan, Republic of Korea",
+    "latitude_deg": 35.18,
+    "longitude_deg": 129.08,
+    "utc_offset_h": 9,
+    "albedo": 0.20,
+    "weather_file": "data/pvgis_tmy_busan.csv",
+    "irradiance_time_offset_h": 0.5
+  },
+  "pv": {
+    "area_m2": 10.0,
+    "efficiency_stc": 0.215,
+    "temp_coeff_per_K": -0.0034,
+    "noct_C": 45.0,
+    "system_loss": 0.14
+  },
+  "wind": {
+    "air_density_kgm3": 1.225,
+    "gust_factor": 1.5,
+    "panel_height_m": 4.0,
+    "shear_exponent": 0.14,
+    "cn_flat": 0.15,
+    "cn_max": 1.2,
+    "design_gust_ms": 10.0,
+    "cp_offset_elevation_m": 0.15,
+    "cp_offset_azimuth_m": 0.10
+  },
+  "tracker": {
+    "tilt_min_deg": 0.0,
+    "tilt_max_deg": 80.0,
+    "azimuth_min_deg": 50.0,
+    "azimuth_max_deg": 310.0,
+    "night_azimuth_deg": 90.0,
+    "deadband_deg": 1.0,
+    "check_period_s": 60.0,
+    "standby_power_W": 3.0
+  },
+  "fixed": {
+    "azimuth_deg": 180.0
+  },
+  "single_axis": {
+    "axis_azimuth_deg": 180.0,
+    "max_rotation_deg": 60.0
+  },
+  "motor": {
+    "supply_V": 24.0,
+    "R_ohm": 1.2,
+    "Kt_NmA": 0.05,
+    "Ke_Vsrad": 0.05,
+    "J_motor_kgm2": 2.0e-5,
+    "b_motor_Nms": 1.0e-5,
+    "gear_ratio": 9000.0,
+    "gear_efficiency": 0.40
+  },
+  "axes": {
+    "azimuth":   { "J_load_kgm2": 400.0, "coulomb_Nm": 60.0 },
+    "elevation": { "J_load_kgm2": 250.0, "coulomb_Nm": 40.0 }
+  },
+  "control": {
+    "controller_type": "PI",
+    "crossover_rad_s": 4.0,
+    "phase_margin_deg": 70.0,
+    "arrive_tol_deg": 0.05,
+    "arrive_speed_deg_s": 0.2,
+    "scheduler_tick_s": 1.0,
+    "friction_smoothing_rad_s": 1.0e-3
+  }
+}

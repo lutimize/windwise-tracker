@@ -1,0 +1,10 @@
+{
+ "pvlib_version": "0.16.1",
+ "solar_zenith_max_abs_err_deg": 0.01262063598205998,
+ "solar_zenith_mean_abs_err_deg": 0.002959673493842923,
+ "solar_azimuth_max_abs_err_deg": 0.03333259585670589,
+ "solar_azimuth_mean_abs_err_deg": 0.004694990154836952,
+ "poa_haydavies_annual_rel_err": 0.0,
+ "poa_haydavies_max_abs_err_Wm2": 4.547473508864641e-13,
+ "single_axis_tilt_max_abs_err_deg": 4.816692015944049e-11
+}

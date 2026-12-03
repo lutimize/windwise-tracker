@@ -1,0 +1,44 @@
+{
+ "doy": 350,
+ "gains": {
+  "elevation": [
+   1726.8543088270364,
+   2174.4654804830634
+  ],
+  "azimuth": [
+   1729.0432377443208,
+   2150.409349390944
+  ]
+ },
+ "window_minutes": 675,
+ "binary": {
+  "pv_kWh": 6.1510608525013035,
+  "motor_kWh": 0.000683899428503456,
+  "starts_el": 2,
+  "starts_az": 3,
+  "arrival_error_max_deg": 0.044441386705202035,
+  "current_max_A": 20.0,
+  "longest_move_s": 53,
+  "quasi_static": {
+   "pv_kWh": 6.151059954818497,
+   "motor_kWh": 0.0007080580194243455,
+   "starts_el": 2,
+   "starts_az": 3
+  }
+ },
+ "graded": {
+  "pv_kWh": 13.905718683312058,
+  "motor_kWh": 0.0008759200931692002,
+  "starts_el": 37,
+  "starts_az": 76,
+  "arrival_error_max_deg": 0.04999220788887726,
+  "current_max_A": 20.0,
+  "longest_move_s": 53,
+  "quasi_static": {
+   "pv_kWh": 13.905243057784656,
+   "motor_kWh": 0.0008050447614576708,
+   "starts_el": 37,
+   "starts_az": 76
+  }
+ }
+}
