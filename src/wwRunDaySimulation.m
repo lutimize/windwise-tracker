@@ -109,9 +109,10 @@ function plotDay(S, R, p, outDir)
 cb = [0.85 0.40 0.20]; cg = [0.10 0.55 0.35];
 b = S.binary; g = S.graded;
 th = b.t / 3600;
+ts = b.sun(:, 1) / 3600;                             % sun and gust inputs are 1 s samples
 f = figure('Visible', 'off', 'Position', [100 100 1000 760]);
 subplot(3, 1, 1);
-plot(th, min(b.sun(:, 2), p.tracker.tilt_max_deg), 'k:', 'LineWidth', 1.2); hold on;
+plot(ts, min(b.sun(:, 2), p.tracker.tilt_max_deg), 'k:', 'LineWidth', 1.2); hold on;
 plot(th, g.lim, '-', 'Color', [0.6 0.6 0.6], 'LineWidth', 1.2);
 plot(th, b.pos(:, 1), '-', 'Color', cb, 'LineWidth', 1.5);
 plot(th, g.pos(:, 1), '-', 'Color', cg, 'LineWidth', 1.5);
@@ -120,7 +121,7 @@ legend('Sun zenith (ideal tilt)', 'Graded wind limit', 'Binary stow: actual', 'G
 title(sprintf('Simulink day simulation, day of year %d (%s)', R.doy, R.window));
 grid on;
 subplot(3, 1, 2);
-plot(th, b.sun(:, 3), 'k:', 'LineWidth', 1.2); hold on;
+plot(ts, b.sun(:, 3), 'k:', 'LineWidth', 1.2); hold on;
 plot(th, b.pos(:, 2), '-', 'Color', cb, 'LineWidth', 1.5);
 plot(th, g.pos(:, 2), '-', 'Color', cg, 'LineWidth', 1.5);
 ylabel('Azimuth [deg]');
@@ -132,7 +133,7 @@ plot(th, b.P / 1000, '-', 'Color', cb); hold on;
 plot(th, g.P / 1000, '-', 'Color', cg);
 ylabel('PV power [kW]');
 yyaxis right;
-plot(th, b.sun(:, 7), '-', 'Color', [0.3 0.3 0.8]);
+plot(ts, b.sun(:, 7), '-', 'Color', [0.3 0.3 0.8]);
 ylabel('Gust [m/s]');
 xlabel('Hours since window start');
 legend(sprintf('Binary  %.2f kWh', R.binary.pv_kWh), sprintf('Graded  %.2f kWh', R.graded.pv_kWh), 'Gust', 'Location', 'best');
