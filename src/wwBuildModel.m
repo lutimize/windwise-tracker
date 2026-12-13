@@ -241,6 +241,13 @@ cfg.UpdateMethod = method;
 if strcmp(method, 'Discrete')
     cfg.SampleTime = ts;
 end
+% Every output is a scalar. Declare it: inside the position feedback loop
+% Simulink cannot infer the size of the scheduler outputs on its own.
+chart = find(sfroot, '-isa', 'Stateflow.EMChart', 'Path', blk);
+outs = find(chart, '-isa', 'Stateflow.Data', 'Scope', 'Output');
+for k = 1:numel(outs)
+    outs(k).Props.Array.Size = '1';
+end
 end
 
 function c = schedulerCode()

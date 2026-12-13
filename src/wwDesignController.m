@@ -11,7 +11,7 @@ outDir = fullfile(p.root, 'results');
 if ~exist(outDir, 'dir'), mkdir(outDir); end
 wc = p.control.crossover_rad_s;
 pm = p.control.phase_margin_deg;
-hasCST = license('test', 'Control_Toolbox') && exist('pidtune', 'file') == 2;
+hasCST = license('test', 'Control_Toolbox') && ~isempty(ver('control'));   % pidtune is a class method, exist() misses it
 
 axesList = {'elevation', 'azimuth'};
 for k = 1:numel(axesList)
