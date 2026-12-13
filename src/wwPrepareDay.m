@@ -23,6 +23,12 @@ nMin = numel(minutes);
 
 [zenL, azL] = wwSunLead(Y, p, p.tracker.deadband_deg);
 lim = wwTiltLimit(Y.gustHourly(Y.hour(minutes)), p, policy);
+% The moving panel needs seconds to get under a lower limit, so the scheduler looks
+% one period (1 min) ahead and is already there when the stronger gust arrives. The
+% small margin covers the arrival tolerance and the overshoot of the position loop.
+lim = min(lim, lim([2:end, end]));
+lowered = lim < p.tracker.tilt_max_deg;
+lim(lowered) = max(lim(lowered) - p.control.wind_limit_margin_deg, 0);
 gust = Y.gustHourly(Y.hour(minutes));
 t = (0:nMin - 1).' * 60;
 

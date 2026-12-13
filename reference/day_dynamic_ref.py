@@ -86,6 +86,7 @@ def main():
         cur = {"elevation": 0.0, "azimuth": tr["night_azimuth_deg"]}
         starts = {"elevation": 0, "azimuth": 0}
         e_pv = 0.0
+        max_force = 0.0
         max_arrival_err, max_current, max_move_s, move_t = 0.0, 0.0, 0.0, {"elevation": 0, "azimuth": 0}
         log = []
         for j, k in enumerate(minutes):
@@ -105,7 +106,10 @@ def main():
                         tgt = {"elevation": 0.0, "azimuth": tr["night_azimuth_deg"]}
                         need = abs(cur["elevation"]) > 1e-6 or abs(cur["azimuth"] - tgt["azimuth"]) > 1e-6
                     else:
-                        lim = lim_h[h]
+                        # Look one scheduler period ahead: be under the next limit before the gust arrives.
+                        lim = min(lim_h[h], lim_h[min((k + 1) // 60, lim_h.size - 1)])
+                        if lim < tr["tilt_max_deg"]:
+                            lim = max(lim - p["control"]["wind_limit_margin_deg"], 0.0)
                         bt = min(yr.zen[k], tr["tilt_max_deg"], lim)
                         ba = min(max(yr.az[k], tr["azimuth_min_deg"]), tr["azimuth_max_deg"])
                         tgt = {"elevation": min(sun["zen_lead"][k], tr["tilt_max_deg"], lim),
@@ -120,6 +124,7 @@ def main():
                                 en[a] = 1
                             cur[a] = tgt[a]
                 force = float(w.wind_force(v, pos["elevation"], p))
+                max_force = max(max_force, force)
                 for a in x:
                     if en[a]:
                         ax = axes[a]
@@ -140,6 +145,7 @@ def main():
             "pv_kWh": e_pv / 3.6e6, "motor_kWh": (x["elevation"][3] + x["azimuth"][3]) / 3.6e6,
             "starts_el": starts["elevation"], "starts_az": starts["azimuth"],
             "arrival_error_max_deg": max_arrival_err, "current_max_A": max_current, "longest_move_s": max_move_s,
+            "force_max_N": max_force,
         }
         # quasi-static on the same window (same rules, instantaneous moves)
         tilt = np.empty(minutes.size); paz = np.empty(minutes.size)

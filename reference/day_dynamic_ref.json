@@ -19,6 +19,7 @@
   "arrival_error_max_deg": 0.044441386705202035,
   "current_max_A": 20.0,
   "longest_move_s": 53,
+  "force_max_N": 636.631650660504,
   "quasi_static": {
    "pv_kWh": 6.151059954818497,
    "motor_kWh": 0.0007080580194243455,
@@ -27,13 +28,14 @@
   }
  },
  "graded": {
-  "pv_kWh": 13.905718683312058,
-  "motor_kWh": 0.0008759200931692002,
+  "pv_kWh": 13.899059380524326,
+  "motor_kWh": 0.0008744254132045843,
   "starts_el": 37,
   "starts_az": 76,
-  "arrival_error_max_deg": 0.04999220788887726,
+  "arrival_error_max_deg": 0.04997783881827189,
   "current_max_A": 20.0,
   "longest_move_s": 53,
+  "force_max_N": 724.9804710455375,
   "quasi_static": {
    "pv_kWh": 13.905243057784656,
    "motor_kWh": 0.0008050447614576708,

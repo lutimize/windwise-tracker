@@ -94,7 +94,16 @@ d(theta)/dt  = w_m / N
 ```
 
 Load torque always opposes motion: a self-locking gear cannot be back-driven by the wind,
-so holding position costs no energy. Motor: R = 1.2 ohm, Kt = Ke = 0.05, J_m = 2e-5 kg m^2
+so holding position costs no energy.
+
+Moving down to a lower wind limit takes a few seconds, while the hourly gust input steps in an
+instant. The first Simulink run showed the consequence: for 2.4 s the force was 764.5 N, 5 % above
+the 725.2 N design force, which the quasi-static study cannot show. In the Simulink model the scheduler
+therefore looks one period (1 min) ahead for the wind limit and keeps 0.2 deg of margin for the
+arrival tolerance and the overshoot. The peak drops to 725.0 N and costs less than 0.01 kWh on that day.
+On a real tracker the look-ahead has to come from a wind forecast or an upwind anemometer.
+
+Motor: R = 1.2 ohm, Kt = Ke = 0.05, J_m = 2e-5 kg m^2
 (*assumed*), giving about 3 deg/s axis speed and 3600 N m stall torque at the axis.
 Axis inertia 250/400 kg m^2 and Coulomb torque 40/60 N m (elevation/azimuth, *assumed*).
 

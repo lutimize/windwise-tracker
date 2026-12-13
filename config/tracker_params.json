@@ -63,6 +63,7 @@
     "phase_margin_deg": 70.0,
     "arrive_tol_deg": 0.05,
     "arrive_speed_deg_s": 0.2,
+    "wind_limit_margin_deg": 0.2,
     "scheduler_tick_s": 1.0,
     "friction_smoothing_rad_s": 1.0e-3
   }
