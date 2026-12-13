@@ -9,7 +9,7 @@ classdef TestRequirements < matlab.unittest.TestCase
     end
 
     methods (TestClassSetup)
-        function run(tc)
+        function simulateYear(tc)
             tc.p = wwParams();
             tc.Y = wwYear(tc.p, wwLoadTMY(fullfile(tc.p.root, tc.p.site.weather_file)));
             tc.R.binary = wwRunScheduler(tc.Y, tc.p, tc.p.tracker.deadband_deg, 'binary');

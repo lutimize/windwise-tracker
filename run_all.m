@@ -25,6 +25,10 @@ fprintf('Day %d: binary %.2f kWh, graded %.2f kWh (+%.2f kWh)\n', R.doy, R.binar
 
 fprintf('[4/4] Tests...\n');
 results = runtests(fullfile(root, 'tests'));
+% A test class that MATLAB cannot load is skipped with only a warning: stop instead.
+classes = unique(strtok({results.Name}, '/'));
+files = dir(fullfile(root, 'tests', 'Test*.m'));
+assert(numel(classes) == numel(files), 'Only %d of %d test classes ran.', numel(classes), numel(files));
 disp(table(results));
 fid = fopen(fullfile(root, 'results', 'test_report.txt'), 'w');
 for k = 1:numel(results)
