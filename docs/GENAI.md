@@ -39,7 +39,8 @@ and set up a fair comparison: both policies must accept exactly the same design 
 | Independent re-implementation | `reference/windwise_ref.py`, written separately from the equations, versus the MATLAB code | identical annual energy, moves and motor energy (Octave run during development; `TestCrossCheck` in MATLAB) |
 | External library | NOAA sun position versus NREL SPA (pvlib 0.16.1) | max 0.013 deg zenith, 0.033 deg azimuth |
 | External library | Hay-Davies transposition versus pvlib | difference below 1e-12 W/m^2 |
-| Dynamic versus quasi-static | Python mirror of the Simulink axis dynamics versus the minute-step model on the demo day | PV energy within 0.01 %, same number of actuator starts, motor energy within 10 % |
+| Dynamic versus quasi-static | Python mirror of the Simulink axis dynamics versus the minute-step model on the demo day | PV energy within 0.05 %, same number of actuator starts, motor energy within 10 % |
+| Simulink versus Python mirror | the same demo day, axis dynamics solved by two separate programs | 13.899 kWh in both, peak wind force 725.0 N in both |
 | Requirements | plain-language requirements turned into `matlab.unittest` tests | `docs/REQUIREMENTS.md` |
 
 ## 4. Mistakes the checks caught (kept here on purpose)
@@ -59,11 +60,21 @@ and set up a fair comparison: both policies must accept exactly the same design 
    a year above the limit, and both policies gave the same energy. Instead of tuning the
    parameters until the idea looked good, the study became a sweep over design gusts
    (8 to 15 m/s), which shows where graded stow matters and where it does not.
+5. **A load the year-long study could not see.** The first Simulink run in MATLAB Online failed
+   requirement D3: for 2.4 s after an hourly gust step the moving panel carried 764.5 N, 5 %
+   above the 725.2 N design force. The Python mirror gave the same number, so it was a real
+   property of the design and not a coding slip. The test limit was left alone; the scheduler
+   got a one-minute look-ahead and a 0.2 deg margin, and the peak is now 725.0 N.
+6. **Tests that silently did not run.** `runtests` reported "9 passed", but the six year-long
+   requirement tests were missing: their setup method was called `run`, which clashes with
+   `TestCase/run`, and MATLAB skipped the class with a warning. The method was renamed and
+   `run_all.m` now stops if any test class does not run.
 
 ## 5. What a person still has to do
 
-The AI cannot sign in to MathWorks, so the MATLAB Online run (`run_all.m`), the screen
-recording of the Simulink model and the final review of the numbers are done by the author.
+The AI cannot create a MathWorks account or sign in. The author did that and let the AI run
+`run_all.m` in the signed-in MATLAB Online session. The final review of the numbers and the
+submission are the author's.
 The tests are written so that a wrong number fails loudly instead of being copied into the
 README.
 

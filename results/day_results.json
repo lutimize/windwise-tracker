@@ -1,0 +1,51 @@
+{
+  "binary": {
+    "pv_kWh": 6.1510604644100253,
+    "motor_kWh": 0.00068395469500089382,
+    "starts_el": 2,
+    "starts_az": 3,
+    "moves": 3,
+    "arrival_error_max_deg": 0.045427097290641427,
+    "current_max_A": 19.999999999992,
+    "stall_current_A": 20,
+    "force_max_N": 636.63169276301517,
+    "design_force_N": 725.22948615597636,
+    "time_over_tilt_limit_max_s": 0.8,
+    "tilt_max_deg": 80.1178984378099,
+    "window_minutes": 675,
+    "sim_wall_time_s": 5.053616,
+    "quasi_static": {
+      "pv_kWh": 6.1510599548185008,
+      "motor_kWh": 0.0007080580194243454,
+      "moves": 3,
+      "starts_el": 2,
+      "starts_az": 3
+    }
+  },
+  "graded": {
+    "pv_kWh": 13.899035679790554,
+    "motor_kWh": 0.000874752981057998,
+    "starts_el": 37,
+    "starts_az": 76,
+    "moves": 76,
+    "arrival_error_max_deg": 0.049681007702623958,
+    "current_max_A": 19.999999999992081,
+    "stall_current_A": 20,
+    "force_max_N": 724.99141833951262,
+    "design_force_N": 725.22948615597636,
+    "time_over_tilt_limit_max_s": 2.4000000000000004,
+    "tilt_max_deg": 80.110785834893008,
+    "window_minutes": 675,
+    "sim_wall_time_s": 6.498636,
+    "quasi_static": {
+      "pv_kWh": 13.905243057759403,
+      "motor_kWh": 0.00080504476146294043,
+      "moves": 76,
+      "starts_el": 37,
+      "starts_az": 76
+    }
+  },
+  "doy": 350,
+  "window": "day 350, 06:27 local",
+  "graded_gain_kWh": 7.7479752153805288
+}

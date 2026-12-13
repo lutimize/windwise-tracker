@@ -1,0 +1,17 @@
+TestCrossCheck/weatherFile                                   PASS 0.33 s
+TestCrossCheck/sunSamples                                    PASS 0.04 s
+TestCrossCheck/singleAndIdeal                                PASS 0.06 s
+TestCrossCheck/fixedTilt                                     PASS 0.01 s
+TestCrossCheck/scheduledPolicies                             PASS 0.64 s
+TestDaySimulation/requirements                               PASS 0.03 s
+TestDaySimulation/agreesWithQuasiStatic                      PASS 0.02 s
+TestRequirements/R1_windForceWithinDesign                    PASS 0.71 s
+TestRequirements/R2_tiltNeverAboveWindLimit                  PASS 0.01 s
+TestRequirements/R3_parkedFlatAtNight                        PASS 0.01 s
+TestRequirements/R4_pointingWithinDeadband                   PASS 0.01 s
+TestRequirements/R5_actuatorCanMoveAtDesignWind              PASS 0.01 s
+TestRequirements/R6_gradedKeepsMoreEnergy                    PASS 0.01 s
+TestSolarPosition/matchesSpa                                 PASS 0.65 s
+TestSolarPosition/noonIsSouth                                PASS 0.01 s
+
+15 passed, 0 failed, 0 incomplete

@@ -1,0 +1,26 @@
+{
+  "elevation": {
+    "Kp": 1726.8543088270358,
+    "Ki": 2174.4654804830643,
+    "method": "pidtune (Control System Toolbox)",
+    "crossover_rad_s": 4.00000389858108,
+    "phase_margin_deg": 70.000013535732222,
+    "gain_margin_dB": null,
+    "step_rise_time_s": 0.33928803148575881,
+    "step_settling_time_s": 2.3343659925386744,
+    "step_overshoot_pct": 16.76403794661223,
+    "u_max_V": 24
+  },
+  "azimuth": {
+    "Kp": 1729.04323774432,
+    "Ki": 2150.4093493909436,
+    "method": "pidtune (Control System Toolbox)",
+    "crossover_rad_s": 4.000003898423234,
+    "phase_margin_deg": 70.000013176810754,
+    "gain_margin_dB": null,
+    "step_rise_time_s": 0.33905191343433794,
+    "step_settling_time_s": 2.3502972529254351,
+    "step_overshoot_pct": 16.6665849482051,
+    "u_max_V": 24
+  }
+}

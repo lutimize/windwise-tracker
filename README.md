@@ -59,7 +59,8 @@ Net = PV energy minus motor energy minus 3 W controller standby.
   year (-84 %) for 0.5 kWh (0.01 %) of energy. Motor energy is about 0.3 kWh a year; the
   controller's standby power (26 kWh a year) matters far more than the motors.
 * Simulink day simulation (16 December, the day where graded stow helps most): binary stow lies
-  flat most of the windy day, graded stow tracks under the wind limit. See
+  flat most of the windy day (6.15 kWh), graded stow tracks under the wind limit (13.90 kWh) and
+  stays within the 725 N design force while it moves (725.0 N peak). See
   `results/fig6_day_simulation.png` and `results/day_results.json`.
 
 All numbers above are produced by `run_all.m` (`results/annual_summary.md`) and are checked
@@ -81,7 +82,7 @@ against an independent Python implementation and against pvlib by the test suite
 Claude Code framed the problem under the free-tier constraint (no Simscape), proposed the graded
 stow idea after analysing the wind data, wrote the MATLAB code and the script that builds the
 Simulink model, wrote an independent Python implementation to check itself, and turned
-plain-language requirements into tests. The checks caught four of its own mistakes, recorded in
+plain-language requirements into tests. The checks caught six of its own mistakes, recorded in
 [docs/GENAI.md](docs/GENAI.md).
 
 ## Run it
